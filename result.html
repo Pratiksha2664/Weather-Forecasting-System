@@ -1,0 +1,76 @@
+<!-- Save as templates/result.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Forecast Result</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', sans-serif;
+            background: url('https://source.unsplash.com/1600x900/?cloudy,rain') no-repeat center center fixed;
+            background-size: cover;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            color: #fff;
+        }
+
+        .result-box {
+            background: rgba(0, 0, 0, 0.4);
+            padding: 30px;
+            border-radius: 15px;
+            text-align: left;
+            max-width: 450px;
+            width: 90%;
+            backdrop-filter: blur(8px);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+        }
+
+        .result-box h2 {
+            margin-bottom: 20px;
+        }
+
+        .result-box p {
+            margin: 10px 0;
+            font-size: 18px;
+        }
+
+        a {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 10px 20px;
+            background-color: #03a9f4;
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: bold;
+        }
+
+        a:hover {
+            background-color: #0288d1;
+        }
+    </style>
+</head>
+<body>
+    <div class="result-box">
+        <h2>🌍 Forecast for {{ city }}</h2>
+        <p><strong>Live Temperature:</strong> {{ temperature }} °C</p>
+        <p><strong>Humidity:</strong> {{ humidity }}%</p>
+        <p><strong>Pressure:</strong> {{ pressure }} hPa</p>
+        <p><strong>Wind Speed:</strong> {{ wind_speed }} km/h</p>
+        <hr>
+        <p><strong>Predicted Temperature:</strong> {{ temp_pred }} °C</p>
+        <p><strong>Predicted Condition:</strong> {{ weather_condition }}</p>
+        <a href="/">🔁 Predict for Another City</a>
+        <br><br>
+        <a href="/history">
+            <button style="padding: 10px 20px; border-radius: 8px; border: none; background-color: #4caf50; color: white; font-weight: bold; cursor: pointer;">
+            📜 View Prediction History
+            </button>
+        </a>
+
+    </div>
+</body>
+</html>

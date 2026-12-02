@@ -1,0 +1,66 @@
+<!-- Save as templates/index.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Weather Forecasting</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', sans-serif;
+            background: url('https://source.unsplash.com/1600x900/?weather,sky') no-repeat center center fixed;
+            background-size: cover;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+        }
+
+        .container {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            padding: 30px;
+            border-radius: 15px;
+            text-align: center;
+            width: 90%;
+            max-width: 400px;
+            color: #fff;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.25);
+        }
+
+        input, button {
+            padding: 10px;
+            width: 100%;
+            margin: 10px 0;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+        }
+
+        input {
+            background: rgba(255, 255, 255, 0.8);
+            color: #000;
+        }
+
+        button {
+            background-color: #2196f3;
+            color: white;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        button:hover {
+            background-color: #0d8bf2;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>🌦️ Weather Forecasting</h2>
+        <form action="/predict" method="POST">
+            <input type="text" name="city" placeholder="Enter City Name" required>
+            <button type="submit">Get Forecast</button>
+        </form>
+    </div>
+</body>
+</html>
